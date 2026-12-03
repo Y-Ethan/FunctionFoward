@@ -7,10 +7,10 @@
  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/Function Forward.png">
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -33,7 +33,6 @@
 
         <ul class="nav-links" id="nav-menu">
           <li><a href="#about" class="nav-link">Mission</a></li>
-          <li><a href="#founder" class="nav-link">Founder</a></li>
           <li><a href="#metrics" class="nav-link">Impact</a></li>
           <li><a href="#projects" class="nav-link">Hardware</a></li>
           <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
@@ -54,12 +53,12 @@
           A student-led initiative delivering open-source, 3D-printed assistive technologies.
         </p>
         <div class="hero-cta">
-          <a href="#request" class="btn btn-primary">Contact</a>
-          <a href="#about" class="btn btn-secondary">Explore</a>
+          <a href="#projects" class="btn btn-primary">View Hardware</a>
+          <a href="#about" class="btn btn-secondary">Explore Mission</a>
         </div>
 
         <div class="hero-main-img">
-          <div class="img-placeholder" role="img" aria-label="Featured Function Forward 3D printed devices banner placeholder">
+          <div class="img-placeholder" role="img" aria-label="Featured Function Forward 3D printed devices banner">
             <img src="images/Featured Image 2.jpeg" alt="Assistive devices on a desk">
             <span></span>
           </div>
@@ -73,7 +72,7 @@
         <span class="section-label">01 / The Mission</span>
         <div class="about-grid">
           <div class="about-visual">
-            <div class="img-placeholder" role="img" aria-label="Workshop assembly photo placeholder">
+            <div class="img-placeholder" role="img" aria-label="Workshop assembly photo">
               <img src="images/Assembly in Progress.jpeg" alt="Student assembling a device">
               <span></span>
             </div>
@@ -91,19 +90,19 @@
         <div id="metrics" class="metrics-grid" role="region" aria-label="Quantifiable Impact">
           <div class="metric-card">
             <span class="metric-num">01 / Distributed</span>
-            <div class="metric-stat">150+</div>
+            <div class="metric-stat" data-target="150" data-suffix="+">0+</div>
             <h3 class="metric-title">Devices Delivered</h3>
             <p class="metric-desc">Hand-assembled assistive tools, switches, and custom devices delivered locally.</p>
           </div>
           <div class="metric-card">
             <span class="metric-num">02 / Commitment</span>
-            <div class="metric-stat">500+</div>
+            <div class="metric-stat" data-target="500" data-suffix="+">0+</div>
             <h3 class="metric-title">Hours Spent</h3>
             <p class="metric-desc">Building and testing open-source devices to ensure they meet the needs of the community.</p>
           </div>
           <div class="metric-card">
             <span class="metric-num">03 / Accessibility</span>
-            <div class="metric-stat">$0</div>
+            <div class="metric-stat" data-target="0" data-prefix="$">$0</div>
             <h3 class="metric-title">Cost to Recipients</h3>
             <p class="metric-desc">Every device is printed, wired, tested, and distributed directly to users without charge.</p>
           </div>
@@ -111,35 +110,11 @@
       </div>
     </section>
 
-    <!-- 3. ABOUT THE FOUNDER -->
-    <section id="founder" class="section-pad">
-      <div class="container">
-        <span class="section-label">02 / Leadership</span>
-        <div class="about-grid">
-          <div class="about-text">
-            <h2 class="projects-title">Behind the Initiative</h2>
-            <p>
-              Founded by high school student Ethan, Function Forward bridges 3D design, electronics, and firmware with community accessibility needs.
-            </p>
-            <p>
-              Supported by Makers Making Change and TakingITGlobal’s Sprout Ideas Fellowship, Ethan leads hardware prototyping, assembly, and distribution—delivering open-source assistive tools free of cost.
-            </p>
-          </div>
-          <div class="about-visual">
-            <div class="img-placeholder" role="img" aria-label="Ethan Yeung working on hardware assembly">
-              <img src="images/Ethan Founder.jpeg" alt="Ethan Yeung assembling assistive technology">
-              <span></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. RECENT BUILDS & HOW IT WORKS -->
+    <!-- 3. RECENT BUILDS & HOW IT WORKS -->
     <section id="projects" class="section-pad">
       <div class="container">
         <div class="projects-header">
-          <span class="section-label">03 / Hardware Portfolio</span>
+          <span class="section-label">02 / Hardware Portfolio</span>
           <h2 class="projects-title">Recent Builds</h2>
         </div>
 
@@ -169,7 +144,7 @@
           <!-- Project Card 2: LipSync Device -->
           <article class="project-card">
             <div class="project-img-wrap">
-              <div class="img-placeholder" role="img" aria-label="LipSync Device photo placeholder">
+              <div class="img-placeholder" role="img" aria-label="LipSync Device photo">
                 <img src="images/LipSync 1 July 2026.jpg" alt="Sip and puff LipSync mouth operated computer mouse circuitry">
                 <span></span>
               </div>
@@ -204,15 +179,14 @@
                   A custom modification of a recreational electric water blaster, switch-adapted with an external MMC60 switch for accessible summer play.
                 </p>
               </div>
-              <div class="project-actions">
-              </div>
+              <div class="project-actions"></div>
             </div>
           </article>
         </div>
 
         <!-- HOW IT WORKS -->
         <div class="process-section">
-          <span class="section-label">04 / Process</span>
+          <span class="section-label">03 / Process</span>
           <h2 class="projects-title">How Our Builds Work</h2>
           <div class="process-grid">
             <div class="process-step">
@@ -241,16 +215,15 @@
       </div>
     </section>
 
-    <!-- 5. TESTIMONIALS & COMMUNITY IMPACT -->
+    <!-- 4. TESTIMONIALS & COMMUNITY IMPACT -->
     <section id="testimonials" class="section-pad">
       <div class="container">
         <div class="projects-header">
-          <span class="section-label">05 / Community Feedback</span>
+          <span class="section-label">04 / Community Feedback</span>
           <h2 class="projects-title">Testimonials &amp; Impact</h2>
         </div>
     
         <div class="process-grid">
-          <!-- Testimonial 1: YSFN -->
           <div class="process-step">
             <span class="process-num">COMMUNITY PARTNER</span>
             <p class="process-desc">
@@ -259,7 +232,6 @@
             <span class="label-hint">— York South Family Network</span>
           </div>
     
-          <!-- Testimonial 2: Assistive Tech Access -->
           <div class="process-step">
             <span class="process-num">COMMUNITY PARTNER</span>
             <p class="process-desc">
@@ -268,7 +240,6 @@
             <span class="label-hint">— Community Partner</span>
           </div>
     
-          <!-- Testimonial 3: Custom Water Gun Adaptation -->
           <div class="process-step">
             <span class="process-num">COMMUNITY PARTNER</span>
             <p class="process-desc">
@@ -279,56 +250,54 @@
         </div>
       </div>
     </section>
-    <!-- 6. DEVICE REQUEST FORM -->
+
+    <!-- 5. DEVICE REQUEST FORM (TEMPORARILY PAUSED) -->
     <section id="request" class="contact-section">
       <div class="container">
         <div class="contact-grid">
           <div class="contact-info">
-            <span class="section-label">06 / Contact</span>
+            <span class="section-label">05 / Contact</span>
             <h2>Request a Device or Ask a Question</h2>
             <p>
-              We build and distribute assistive technologies free of charge. Tell us which device you need, how many, and any specific adaptations required or simply ask us a question.
+              We build and distribute assistive technologies free of charge.
             </p>
+            <div class="status-banner" role="status">
+              <strong>Requests Currently Paused:</strong> Our build queue is temporarily full while we complete existing community orders. Please check back soon or browse the <a href="https://www.makersmakingchange.com/assistive-devices" target="_blank" rel="noopener">Makers Making Change Library</a> directly.
+            </div>
           </div>
 
-          <!-- Web3Forms Integration -->
-          <form action="https://api.web3forms.com/submit" method="POST" aria-label="Device Request Form">
-            <input type="hidden" name="access_key" value="684c5d66-3c98-414f-96fe-469f7ad22f6f">
-            <input type="hidden" name="subject" value="New Device Request // Function Forward">
-            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" aria-hidden="true">
-
-            <div class="form-group">
-              <label for="name">Your Name</label>
-              <input type="text" id="name" name="name" required aria-required="true" placeholder="Full Name" autocomplete="name">
-            </div>
-
-            <div class="form-group">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" required aria-required="true" placeholder="email@address.com" autocomplete="email">
-            </div>
-
-            <span class="label-hint">Requested hardware and amount should only be filled out if you are requesting a device.</span>
-            <div class="form-row">
+          <!-- Form Disabled -->
+          <form class="form-disabled" aria-label="Device Request Form (Currently Unavailable)" onsubmit="return false;">
+            <fieldset disabled>
               <div class="form-group">
-                <label for="device">Requested Hardware / Device Name</label>
-                <input type="text" id="device" name="device" placeholder="e.g., LipSync, Raindrop Switch...">
-                <span class="label-hint">
-                  Unsure of the exact name? <a href="https://www.makersmakingchange.com/assistive-devices" target="_blank" rel="noopener">Browse the official MMC Device Library &rarr;</a>
-                </span>
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Full Name">
               </div>
 
               <div class="form-group">
-                <label for="quantity">Amount / Quantity</label>
-                <input type="number" id="quantity" name="quantity" min="0" max="15" value="0">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="email@address.com">
               </div>
-            </div>
 
-            <div class="form-group">
-              <label for="message">Custom Specs / Questions</label>
-              <textarea id="message" name="message" required aria-required="true" placeholder="Please share details on switch activation pressure needs, mounting requirements, or custom modifications required..."></textarea>
-            </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="device">Requested Hardware / Device Name</label>
+                  <input type="text" id="device" name="device" placeholder="e.g., LipSync, Raindrop Switch...">
+                </div>
 
-            <button type="submit" class="btn btn-primary">Submit Request</button>
+                <div class="form-group">
+                  <label for="quantity">Amount / Quantity</label>
+                  <input type="number" id="quantity" name="quantity" min="0" max="15" value="0">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Custom Specs / Questions</label>
+                <textarea id="message" name="message" placeholder="Form submissions are temporarily paused..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" disabled>Requests Temporarily Paused</button>
+            </fieldset>
           </form>
         </div>
       </div>
