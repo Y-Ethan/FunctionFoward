@@ -6,8 +6,9 @@
   --text-muted: #484848; /* Darkened for WCAG AA 4.5:1 contrast */
   --border-color: #dcd8d0;
   --focus-ring: #005fcc;
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', monospace;
 }
 
 * {
@@ -58,7 +59,6 @@ body {
   top: 16px;
 }
 
-/* Universal High-Contrast Keyboard Focus Ring */
 :focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
@@ -77,11 +77,11 @@ body {
 }
 
 .section-label {
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-weight: 700;
   color: var(--text-muted);
   margin-bottom: 1.5rem;
   display: inline-block;
@@ -107,9 +107,9 @@ nav {
 }
 
 .logo {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
   letter-spacing: -0.02em;
   text-decoration: none;
   color: var(--text-main);
@@ -119,18 +119,16 @@ nav {
   z-index: 1002;
 }
 
-/* Full spectrum rainbow cycle */
 @keyframes fullSpectrumCycle {
-  0%   { color: hsl(0, 20%, 55%); }   /* Muted Red-Gray */
-  16%  { color: hsl(50, 20%, 50%); }  /* Muted Warm Sage / Amber-Gray */
-  33%  { color: hsl(130, 20%, 50%); } /* Muted Sage-Green Gray */
-  50%  { color: hsl(190, 25%, 52%); } /* Muted Steel-Blue Gray */
-  66%  { color: hsl(230, 25%, 60%); } /* Muted Slate / Indigo-Gray */
-  83%  { color: hsl(280, 20%, 58%); } /* Muted Dusty Lavender-Gray */
-  100% { color: hsl(360, 20%, 55%); } /* Back to Muted Red-Gray */
+  0%   { color: hsl(0, 20%, 55%); }
+  16%  { color: hsl(50, 20%, 50%); }
+  33%  { color: hsl(130, 20%, 50%); }
+  50%  { color: hsl(190, 25%, 52%); }
+  66%  { color: hsl(230, 25%, 60%); }
+  83%  { color: hsl(280, 20%, 58%); }
+  100% { color: hsl(360, 20%, 55%); }
 }
 
-/* Class to apply to your HTML element */
 .animated-brand-text {
   animation: fullSpectrumCycle 10s linear infinite;
 }
@@ -156,6 +154,7 @@ nav {
   height: 2px;
   background-color: var(--text-main);
   position: relative;
+  transition: background-color 0.2s ease;
 }
 
 .nav-toggle-bar::before,
@@ -171,6 +170,19 @@ nav {
 
 .nav-toggle-bar::before { top: -6px; }
 .nav-toggle-bar::after { top: 6px; }
+
+/* Animate Hamburger to X when open */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar {
+  background-color: transparent;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
 
 .nav-links {
   display: flex;
@@ -199,13 +211,13 @@ nav {
   justify-content: center;
   padding: 0.9rem 1.85rem;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   border: 1px solid var(--text-main);
   background: transparent;
-  min-height: 44px; /* Accessible Touch Target Size */
+  min-height: 44px;
   text-align: center;
 }
 
@@ -214,7 +226,7 @@ nav {
   color: var(--bg-surface);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background-color: transparent;
   color: var(--text-main);
   transform: translateY(-2px);
@@ -274,17 +286,17 @@ nav {
 }
 
 .hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 6.5vw, 5.25rem);
-  font-weight: 400;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.08;
   max-width: 960px;
   margin-bottom: 1.75rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
 }
 
 .hero-subtitle {
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
   color: var(--text-muted);
   max-width: 680px;
   margin-bottom: 2.5rem;
@@ -304,7 +316,7 @@ nav {
   width: 100%;
 }
 
-/* --- ABOUT & MISSION / FOUNDER --- */
+/* --- ABOUT & MISSION --- */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
@@ -313,28 +325,11 @@ nav {
 }
 
 .about-text {
-  font-family: var(--font-serif);
-  font-size: clamp(1.4rem, 3vw, 1.85rem);
-  line-height: 1.4;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-.about-text p {
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-  margin-bottom: 1.25rem;
-  font-weight: 400;
-}
-
-.about-text p:first-of-type {
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
   line-height: 1.45;
-  color: var(--text-main);
-  margin-bottom: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 
 .supporter-line {
@@ -374,26 +369,28 @@ nav {
 }
 
 .metric-num {
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-muted);
   margin-bottom: 1rem;
   display: block;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
 }
 
 .metric-stat {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(2.5rem, 5vw, 3.25rem);
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1;
   margin-bottom: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .metric-title {
   font-size: 1.1rem;
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 0.5rem;
 }
 
@@ -409,10 +406,10 @@ nav {
 }
 
 .projects-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 5vw, 2.75rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
   margin-bottom: 1rem;
 }
 
@@ -454,19 +451,21 @@ nav {
 }
 
 .project-tag {
-  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: var(--text-muted);
   margin-bottom: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   display: inline-block;
 }
 
 .project-title {
-  font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   margin-bottom: 1rem;
 }
 
@@ -504,18 +503,20 @@ nav {
 }
 
 .process-num {
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
   color: var(--text-muted);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   margin-bottom: 0.75rem;
   display: block;
 }
 
 .process-title {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   margin-bottom: 0.75rem;
 }
 
@@ -579,9 +580,9 @@ nav {
 }
 
 .modal-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.5rem, 4vw, 2rem);
-  font-weight: 400;
+  font-weight: 700;
 }
 
 .modal-body h4 {
@@ -603,7 +604,7 @@ nav {
   padding-left: 1.25rem;
 }
 
-/* --- DEVICE REQUEST FORM --- */
+/* --- DEVICE REQUEST FORM & PAUSED STATE --- */
 .contact-section {
   padding: 6rem 0;
   background-color: var(--bg-surface);
@@ -617,19 +618,42 @@ nav {
 }
 
 .contact-info h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 5vw, 3rem);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-weight: 700;
   margin-bottom: 1.25rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .contact-info p {
   color: var(--text-muted);
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   font-weight: 400;
   font-size: 1.05rem;
   max-width: 440px;
+}
+
+.status-banner {
+  background-color: var(--bg-alt);
+  border-left: 3px solid var(--text-main);
+  padding: 1.25rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  line-height: 1.5;
+  max-width: 440px;
+}
+
+.status-banner a {
+  color: var(--text-main);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.form-disabled fieldset {
+  border: none;
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
 }
 
 .form-group {
@@ -644,10 +668,11 @@ nav {
 
 label {
   display: block;
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-weight: 700;
   margin-bottom: 0.5rem;
   color: var(--text-main);
 }
@@ -662,12 +687,6 @@ label {
   letter-spacing: normal;
 }
 
-.label-hint a {
-  color: var(--text-main);
-  text-decoration: underline;
-  font-weight: 500;
-}
-
 input, select, textarea {
   width: 100%;
   padding: 0.95rem 1rem;
@@ -678,13 +697,7 @@ input, select, textarea {
   color: var(--text-main);
   border-radius: 0;
   outline: none;
-  transition: border-color 0.2s, background-color 0.2s;
-  min-height: 48px; /* Touch friendly height */
-}
-
-input:focus, select:focus, textarea:focus {
-  border-color: var(--text-main);
-  background: var(--bg-surface);
+  min-height: 48px;
 }
 
 textarea {
@@ -770,7 +783,6 @@ footer {
     display: flex;
   }
 
-  /* Mobile Navigation Menu Drawer */
   .nav-links {
     display: none;
     position: absolute;
@@ -781,7 +793,7 @@ footer {
     border-bottom: 1px solid var(--border-color);
     flex-direction: column;
     padding: 1.5rem 1.25rem;
-    gap: 1.25rem;
+    gap: 1rem;
     box-shadow: 0 16px 24px rgba(0,0,0,0.06);
     z-index: 1001;
   }
@@ -790,10 +802,15 @@ footer {
     display: flex;
   }
 
+  .nav-links li {
+    width: 100%;
+  }
+
   .nav-links a {
+    display: block;
     width: 100%;
     font-size: 1.1rem;
-    padding: 0.5rem 0;
+    padding: 0.65rem 0;
     border-bottom: 1px solid var(--bg-alt);
   }
 
