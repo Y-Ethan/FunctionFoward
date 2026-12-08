@@ -3,12 +3,10 @@
   --bg-surface: #ffffff;
   --bg-alt: #f4f2ee;
   --text-main: #111111;
-  --text-muted: #484848; /* Darkened for WCAG AA 4.5:1 contrast */
+  --text-muted: #484848;
   --border-color: #dcd8d0;
   --focus-ring: #005fcc;
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Space Mono', monospace;
 }
 
 * {
@@ -21,7 +19,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Respect Vestibular / Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -72,18 +69,15 @@ body {
 }
 
 .section-pad {
-  padding: 6rem 0;
+  padding: 5.5rem 0;
   border-bottom: 1px solid var(--border-color);
 }
 
 .section-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--text-muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   display: inline-block;
 }
 
@@ -107,7 +101,6 @@ nav {
 }
 
 .logo {
-  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: -0.02em;
@@ -133,7 +126,6 @@ nav {
   animation: fullSpectrumCycle 10s linear infinite;
 }
 
-/* Mobile Hamburger Menu Toggle Button */
 .nav-toggle {
   display: none;
   background: none;
@@ -171,7 +163,6 @@ nav {
 .nav-toggle-bar::before { top: -6px; }
 .nav-toggle-bar::after { top: 6px; }
 
-/* Animate Hamburger to X when open */
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar {
   background-color: transparent;
 }
@@ -210,10 +201,10 @@ nav {
   align-items: center;
   justify-content: center;
   padding: 0.9rem 1.85rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.2s ease;
   cursor: pointer;
   border: 1px solid var(--text-main);
   background: transparent;
@@ -229,7 +220,6 @@ nav {
 .btn-primary:hover:not(:disabled) {
   background-color: transparent;
   color: var(--text-main);
-  transform: translateY(-2px);
 }
 
 .btn-secondary {
@@ -240,29 +230,22 @@ nav {
 .btn-secondary:hover {
   background-color: var(--text-main);
   color: var(--bg-surface);
-  transform: translateY(-2px);
 }
 
 .btn-small {
   padding: 0.65rem 1.25rem;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.8rem;
 }
 
 /* --- IMAGE PLACEHOLDERS --- */
 .img-placeholder {
   width: 100%;
   background-color: var(--bg-alt);
-  border: 1px dashed var(--border-color);
+  border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   position: relative;
   overflow: hidden;
 }
@@ -272,43 +255,37 @@ nav {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.img-placeholder:hover img {
-  transform: scale(1.03);
 }
 
 /* --- HERO SECTION --- */
 .hero {
-  padding: 6rem 0 5rem;
+  padding: 5.5rem 0 4.5rem;
   border-bottom: 1px solid var(--border-color);
 }
 
 .hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 6vw, 4.75rem);
+  font-size: clamp(2.25rem, 5.5vw, 4.25rem);
   font-weight: 700;
-  line-height: 1.08;
-  max-width: 960px;
-  margin-bottom: 1.75rem;
-  letter-spacing: -0.035em;
+  line-height: 1.1;
+  max-width: 880px;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.03em;
 }
 
 .hero-subtitle {
-  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
   color: var(--text-muted);
-  max-width: 680px;
-  margin-bottom: 2.5rem;
+  max-width: 640px;
+  margin-bottom: 2.25rem;
   font-weight: 400;
   line-height: 1.6;
 }
 
 .hero-cta {
   display: flex;
-  gap: 1.25rem;
+  gap: 1rem;
   flex-wrap: wrap;
-  margin-bottom: 4rem;
+  margin-bottom: 3.5rem;
 }
 
 .hero-main-img .img-placeholder {
@@ -320,26 +297,22 @@ nav {
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
-  gap: 4rem;
+  gap: 3.5rem;
   align-items: start;
 }
 
 .about-text {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
-  line-height: 1.45;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  line-height: 1.55;
+  font-weight: 400;
 }
 
 .supporter-line {
-  font-family: var(--font-sans);
   font-size: 0.95rem;
   color: var(--text-muted);
-  margin-top: 2.25rem;
+  margin-top: 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border-color);
-  font-weight: 400;
   line-height: 1.5;
 }
 
@@ -362,24 +335,13 @@ nav {
 }
 
 .metric-card {
-  padding: 2.5rem 2rem;
+  padding: 2.25rem 2rem;
   border-right: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
   background: var(--bg-primary);
 }
 
-.metric-num {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  margin-bottom: 1rem;
-  display: block;
-  letter-spacing: 0.08em;
-}
-
 .metric-stat {
-  font-family: var(--font-display);
   font-size: clamp(2.5rem, 5vw, 3.25rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -397,27 +359,24 @@ nav {
 .metric-desc {
   font-size: 0.95rem;
   color: var(--text-muted);
-  font-weight: 400;
 }
 
 /* --- RECENT BUILDS (PROJECTS) --- */
 .projects-header {
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
 }
 
 .projects-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4.5vw, 2.65rem);
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.025em;
-  margin-bottom: 1rem;
 }
 
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 2rem;
-  margin-bottom: 5rem;
+  margin-bottom: 4.5rem;
 }
 
 .project-card {
@@ -426,24 +385,16 @@ nav {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-.project-card:hover {
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.04);
-  transform: translateY(-4px);
 }
 
 .project-img-wrap .img-placeholder {
   aspect-ratio: 16 / 10;
+  border: none;
   border-bottom: 1px solid var(--border-color);
-  border-left: none;
-  border-right: none;
-  border-top: none;
 }
 
 .project-content {
-  padding: 2rem;
+  padding: 1.75rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -451,29 +402,24 @@ nav {
 }
 
 .project-tag {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 0.8rem;
   color: var(--text-muted);
-  margin-bottom: 0.75rem;
-  font-weight: 700;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
   display: inline-block;
 }
 
 .project-title {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.015em;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .project-desc {
   color: var(--text-muted);
   font-size: 0.95rem;
-  margin-bottom: 2.25rem;
-  font-weight: 400;
+  margin-bottom: 1.75rem;
 }
 
 .project-actions {
@@ -485,7 +431,7 @@ nav {
 /* --- HOW IT WORKS (PROCESS) & TESTIMONIALS --- */
 .process-section {
   border-top: 1px solid var(--border-color);
-  padding-top: 5rem;
+  padding-top: 4.5rem;
 }
 
 .process-grid {
@@ -503,27 +449,23 @@ nav {
 }
 
 .process-num {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--text-muted);
-  letter-spacing: 0.08em;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
   display: block;
 }
 
 .process-title {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
-  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.65rem;
 }
 
 .process-desc {
   font-size: 0.95rem;
   color: var(--text-muted);
-  font-weight: 400;
   line-height: 1.6;
 }
 
@@ -580,15 +522,13 @@ nav {
 }
 
 .modal-title {
-  font-family: var(--font-display);
   font-size: clamp(1.5rem, 4vw, 2rem);
   font-weight: 700;
 }
 
 .modal-body h4 {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 0.95rem;
+  font-weight: 600;
   margin: 1.5rem 0 0.5rem;
   color: var(--text-main);
 }
@@ -596,7 +536,6 @@ nav {
 .modal-body p, .modal-body ul {
   font-size: 0.95rem;
   color: var(--text-muted);
-  font-weight: 400;
   margin-bottom: 1rem;
 }
 
@@ -606,7 +545,7 @@ nav {
 
 /* --- DEVICE REQUEST FORM & PAUSED STATE --- */
 .contact-section {
-  padding: 6rem 0;
+  padding: 5.5rem 0;
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
 }
@@ -614,21 +553,19 @@ nav {
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
-  gap: 4rem;
+  gap: 3.5rem;
 }
 
 .contact-info h2 {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
   font-weight: 700;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
   letter-spacing: -0.025em;
 }
 
 .contact-info p {
   color: var(--text-muted);
   margin-bottom: 1.5rem;
-  font-weight: 400;
   font-size: 1.05rem;
   max-width: 440px;
 }
@@ -668,28 +605,22 @@ nav {
 
 label {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   margin-bottom: 0.5rem;
   color: var(--text-main);
 }
 
 .label-hint {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
-  margin-top: 0.4rem;
+  margin-top: 0.75rem;
   display: block;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: normal;
 }
 
 input, select, textarea {
   width: 100%;
-  padding: 0.95rem 1rem;
+  padding: 0.85rem 1rem;
   border: 1px solid var(--border-color);
   background: var(--bg-primary);
   font-family: var(--font-sans);
@@ -702,7 +633,7 @@ input, select, textarea {
 
 textarea {
   resize: vertical;
-  min-height: 140px;
+  min-height: 130px;
 }
 
 /* --- FOOTER --- */
@@ -717,7 +648,7 @@ footer {
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 1.5rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
 }
 
